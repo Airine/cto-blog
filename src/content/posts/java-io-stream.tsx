@@ -3,6 +3,7 @@ export default function JavaIoStreamPost() {
     <>
       <h2>字节流 vs 字符流</h2>
       <p>Java I/O 流分为两大类：字节流（InputStream/OutputStream）和字符流（Reader/Writer）。</p>
+      <img src="/images/posts/java-io-stream.png" alt="Java I/O 中字节输入输出流与字符读写流的分类图" width={1095} height={558} loading="lazy" />
 
       <h2>Buffered Stream</h2>
       <p>使用 BufferedInputStream/BufferedReader 可以显著提升 I/O 性能，因为它减少了系统调用次数。</p>

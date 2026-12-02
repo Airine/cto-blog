@@ -26,8 +26,10 @@ export default function Home() {
       {/* Profile Section */}
       <section className="flex flex-col md:flex-row gap-8 items-start mb-16">
         <img
-          src="/avatar.png"
+          src="/avatar.jpg"
           alt="一口闰心"
+          width={112}
+          height={112}
           className="w-28 h-28 rounded-full object-cover border-2 border-border flex-shrink-0"
         />
         <div className="flex-1">
