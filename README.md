@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-如需补充头像，请将备份里的 `avatar.png` 放到 `public/` 目录。
+头像和文章配图随仓库提交，Vite 构建时会把 `public/` 下的文件复制到 `dist/`。
 
 ## 项目结构
 
@@ -58,7 +58,7 @@ src/
     products.ts   # 产品元数据
     utils.ts      # 通用工具
 public/
-  avatar.png      # 头像
+  avatar.jpg      # 头像
   images/posts/   # 文章配图
 ```
 

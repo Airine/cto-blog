@@ -6,6 +6,13 @@ export default function DdnsAliyunPost() {
       <h2>背景</h2>
       <p>家里树莓派需要外网访问，但运营商不给固定 IP。解决方案：用 Python 监控外网 IP 变化，调用阿里云 DNS API 自动更新域名解析。</p>
 
+      <h2>查看当前公网 IP 和域名解析</h2>
+      <p>原文先检查 WAN 口的 DHCP 租期，再对照域名解析结果和外网 IP 查询结果。</p>
+      <img src="/images/posts/ddns-aliyun/lease.png" alt="路由器 WAN 状态和 DHCP 租期" width={759} height={776} loading="lazy" />
+      <img src="/images/posts/ddns-aliyun/ping.png" alt="通过 ping 查看域名的解析地址" width={451} height={161} loading="lazy" />
+      <img src="/images/posts/ddns-aliyun/lookup.png" alt="对比本地 DNS 和公共 DNS 的 dig 查询结果" width={902} height={416} loading="lazy" />
+      <img src="/images/posts/ddns-aliyun/ip.png" alt="在命令行通过 ifconfig.me 查询公网 IP" width={451} height={382} loading="lazy" />
+
       <h2>核心代码</h2>
       <CodeBlock code={`#!/usr/bin/env python3
 # -*- coding: utf-8 -*-

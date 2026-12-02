@@ -3,6 +3,7 @@ export default function FlutterEnvironmentPost() {
     <>
       <h2>安装 Flutter SDK</h2>
       <p>从官网下载 Flutter SDK，解压到 ~/development 目录：</p>
+      <img src="/images/posts/flutter-environment.png" alt="原教程中的 Flutter 中文官网和快速入门入口" width={978} height={553} loading="lazy" />
 
       <pre><code>{`cd ~/development
 unzip ~/Downloads/flutter_macos_3.x.x-stable.zip
