@@ -4,7 +4,7 @@ React + Vite + Tailwind CSS + shadcn/ui + HashRouter
 
 ## 在线地址
 
-**https://cto.singularity-x.ai**
+[cto.singularity-x.ai](https://cto.singularity-x.ai)
 
 ## 功能特性
 
@@ -18,26 +18,16 @@ React + Vite + Tailwind CSS + shadcn/ui + HashRouter
 
 ## 快速开始
 
+开发和 CI 均使用 Node.js 24。克隆仓库后，按锁文件安装依赖并启动开发服务器。
+
 ```bash
-# 克隆仓库
 git clone https://github.com/Airine/cto-blog.git
 cd cto-blog
-
-# 安装依赖
-npm install
-
-# 安装 shadcn/ui 组件
-chmod +x setup.sh
-./setup.sh
-
-# 添加头像（从备份获取 avatar.png 放到 public/ 目录）
-
-# 开发模式
+npm ci
 npm run dev
-
-# 构建
-npm run build
 ```
+
+如需补充头像，请将备份里的 `avatar.png` 放到 `public/` 目录。
 
 ## 项目结构
 
@@ -80,13 +70,21 @@ public/
 
 ## 部署
 
-构建输出到 `dist/` 目录：
+博客通过 Cloudflare Workers 托管静态文件。提交面向 `main` 的拉取请求时，GitHub Actions 会安装依赖并构建。合并到 `main` 后，工作流会从合并后的版本重新构建，用 Wrangler 发布 `dist/`，再检查线上首页是否与本次构建一致。直接推送到 `main` 也会触发发布。[查看发布记录](https://github.com/Airine/cto-blog/actions/workflows/deploy.yml)
+
+仓库管理员可在 GitHub 的 **Settings → Secrets and variables → Actions** 中维护部署配置。
+
+- 在 **Variables** 中设置 `CLOUDFLARE_ACCOUNT_ID`，填写托管站点的 Cloudflare 账号 ID。
+- 在 **Secrets** 中设置 `CLOUDFLARE_API_TOKEN`，使用有权向该账号发布 Worker、管理站点自定义域名的 API 令牌。
+
+需要从本地发布时，在仓库目录运行以下命令。Wrangler 登录时请选择托管 `singularity-x.ai` 的 Cloudflare 账号。
 
 ```bash
+npm ci
+npx wrangler login
 npm run build
+npm run deploy
 ```
-
-将 `dist/` 目录部署到任何静态托管服务（Vercel、Netlify、Cloudflare Pages 等）。
 
 ## 技术栈
 
